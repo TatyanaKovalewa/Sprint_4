@@ -63,7 +63,7 @@ public class OrderValidationTests extends BaseTest {
         initChromeDriver();
         homePage = new HomePage(driver);
         orderPage = new OrderPage(driver);
-        homePage.open("https://qa-scooter.praktikum-services.ru/");
+        homePage.open(HomePage.BASE_URL);
 
         // Проверяем, что страница загрузилась
         assertTrue("Главная страница не загрузилась", homePage.isHomePageLoaded());

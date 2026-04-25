@@ -27,8 +27,9 @@ public class FaqTests extends BaseTest {
     /**
      * Метод, который предоставляет данные для тестов
      * Аннотация @Parameterized.Parameters говорит JUnit, откуда брать данные
+     * name = "Вопрос {0}" — будет отображать номер вопроса в отчёте
      */
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "Вопрос {0}")
     public static Object[][] getQuestionData() {
         return new Object[][]{
                 // Вопрос 0 (первый) - Сколько это стоит? И как оплатить?
@@ -65,7 +66,7 @@ public class FaqTests extends BaseTest {
     public void setUp() {
         initChromeDriver();
         homePage = new HomePage(driver);
-        homePage.open("https://qa-scooter.praktikum-services.ru/");
+        homePage.open(HomePage.BASE_URL);
 
         // Проверяем, что страница загрузилась
         assertTrue("Главная страница не загрузилась", homePage.isHomePageLoaded());

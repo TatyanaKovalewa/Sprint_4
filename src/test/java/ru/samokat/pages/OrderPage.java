@@ -174,7 +174,7 @@ public class OrderPage {
     /**
      * Подтверждение заказа во всплывающем окне
      */
-    public void confirmOrder() {
+    public boolean confirmOrder() {
         System.out.println("Подтверждаем заказ во всплывающем окне");
 
         // Первое окно: "Хотите оформить заказ?"
@@ -184,16 +184,21 @@ public class OrderPage {
         System.out.println("Нажали 'Да' в первом окне");
 
         // Второе окно: "Заказ оформлен"
-        // просто проверяем, что оно появилось
-        new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.visibilityOfElementLocated(successMessage));
-
-        System.out.println("Заказ успешно оформлен!");
+        // Проверяем, появилось ли сообщение об успешном заказе
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(successMessage));
+            System.out.println("Заказ успешно оформлен!");
+            return true;
+        } catch (Exception e) {
+            System.out.println("Сообщение об успехе не появилось");
+            return false;
+        }
     }
 
     // ============================================================
-// МЕТОДЫ ДЛЯ ПРОВЕРКИ ОШИБОК ВАЛИДАЦИИ
-// ============================================================
+    // МЕТОДЫ ДЛЯ ПРОВЕРКИ ОШИБОК ВАЛИДАЦИИ
+    // ============================================================
 
     /**
      * Проверить, отображается ли ошибка валидации поля имени

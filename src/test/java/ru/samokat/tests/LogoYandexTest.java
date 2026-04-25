@@ -16,7 +16,7 @@ public class LogoYandexTest extends BaseTest {
     public void setUp() {
         initChromeDriver();
         homePage = new HomePage(driver);
-        homePage.open("https://qa-scooter.praktikum-services.ru/");
+        homePage.open(HomePage.BASE_URL);
 
         // Проверяем, что страница загрузилась
         assertTrue("Главная страница не загрузилась", homePage.isHomePageLoaded());

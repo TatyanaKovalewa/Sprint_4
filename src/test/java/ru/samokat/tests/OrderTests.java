@@ -81,7 +81,7 @@ public class OrderTests extends BaseTest {
 
         homePage = new HomePage(driver);
         orderPage = new OrderPage(driver);
-        homePage.open("https://qa-scooter.praktikum-services.ru/");
+        homePage.open(HomePage.BASE_URL);
 
         // Проверяем, что страница загрузилась
         assertTrue("Главная страница не загрузилась", homePage.isHomePageLoaded());
@@ -104,7 +104,8 @@ public class OrderTests extends BaseTest {
         orderPage.fillRentalInfo(date, rentalDays, color, comment);
 
         // Шаг 3: Подтвердить заказ и проверить успешное оформление
-        orderPage.confirmOrder();
+        boolean isOrderSuccess = orderPage.confirmOrder();
+        assertTrue("Заказ должен быть успешно оформлен", isOrderSuccess);
 
         System.out.println("✅ Тест успешно пройден!");
         System.out.println("========================================");

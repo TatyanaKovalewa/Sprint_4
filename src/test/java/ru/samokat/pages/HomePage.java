@@ -15,6 +15,15 @@ import java.time.Duration;
 
 public class HomePage {
 
+    // ============================================================
+    // КОНСТАНТЫ
+    // ============================================================
+
+    /**
+     * Базовый URL главной страницы сервиса Самокат
+     */
+    public static final String BASE_URL = "https://qa-scooter.praktikum-services.ru/";
+
     // WebDriver для управления браузером
     private final WebDriver driver;
 
