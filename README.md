@@ -40,26 +40,26 @@
 src/
 ├── main/
 │ └── java/
-│ └── ru/samokat/pages/
-│ ├── HomePage.java # Главная страница
-│ └── OrderPage.java # Страница оформления заказа
+│   └── ru/samokat/pages/
+│     ├── HomePage.java # Главная страница
+│     └── OrderPage.java # Страница оформления заказа
 │
 └── test/
-└── java/
-└── ru/samokat/tests/
-├── BaseTest.java # Базовый класс (инициализация браузера)
-├── FaqTests.java # Тесты FAQ (8 вопросов)
-├── LogoScooterTest.java # Тест логотипа Самокат
-├── LogoYandexTest.java # Тест логотипа Яндекс
-├── OrderTests.java # Тесты заказа в Chrome
-├── OrderFirefoxTests.java # Тесты заказа в Firefox
-├── OrderStatusTest.java # Тест статуса заказа
-└── OrderValidationTests.java # Тесты валидации формы
+  └── java/
+    └── ru/samokat/tests/
+      ├── BaseTest.java # Базовый класс (инициализация браузера)
+      ├── FaqTests.java # Тесты FAQ (8 вопросов)
+      ├── LogoScooterTest.java # Тест логотипа Самокат
+      ├── LogoYandexTest.java # Тест логотипа Яндекс
+      ├── OrderTests.java # Тесты заказа в Chrome
+      ├── OrderFirefoxTests.java # Тесты заказа в Firefox
+      ├── OrderStatusTest.java # Тест статуса заказа
+      └── OrderValidationTests.java # Тесты валидации формы
 ```
 
 ---
 
-🚀 Запуск тестов
+## 🚀 Запуск тестов
 
 Все тесты
 ```bash
