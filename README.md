@@ -1,4 +1,4 @@
-# Scooter Autotests
+# Samokat Autotests
 
 Автотесты для сервиса аренды самокатов [qa-scooter.praktikum-services.ru](https://qa-scooter.praktikum-services.ru/)
 
