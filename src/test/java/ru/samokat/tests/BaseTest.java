@@ -3,6 +3,7 @@ package ru.samokat.tests;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.junit.After;
 import org.openqa.selenium.firefox.FirefoxOptions;
@@ -35,7 +36,15 @@ public class BaseTest {
         System.out.println("Запускаем Google Chrome...");
         // WebDriverManager сам скачает подходящую версию ChromeDriver
         WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        if (isHeadless()) {
+            options.addArguments("--headless=new");
+            options.addArguments("--window-size=1920,1080");
+            options.addArguments("--no-sandbox");
+            options.addArguments("--disable-dev-shm-usage");
+            options.addArguments("--disable-gpu");
+        }
+        driver = new ChromeDriver(options);
 
         // Настройки браузера
         driver.manage().window().maximize(); // На весь экран
@@ -51,9 +60,18 @@ public class BaseTest {
         System.out.println("Запускаем Mozilla Firefox...");
         WebDriverManager.firefoxdriver().setup();
 
-        //Указываем путь к браузеру
+        // Путь к браузеру задаётся снаружи, чтобы проект не был привязан к конкретной машине:
+        // mvn test -Dfirefox.binary.path="C:\\Program Files\\Mozilla Firefox\\firefox.exe"
         FirefoxOptions options = new FirefoxOptions();
-        options.setBinary("C:\\Users\\tanja\\AppData\\Local\\Mozilla Firefox\\firefox.exe");
+        String binaryPath = System.getProperty("firefox.binary.path");
+        if (binaryPath != null && !binaryPath.isEmpty()) {
+            options.setBinary(binaryPath);
+        }
+        if (isHeadless()) {
+            options.addArguments("-headless");
+            options.addArguments("--width=1920");
+            options.addArguments("--height=1080");
+        }
         driver = new FirefoxDriver(options);
 
         // Настройки браузера
@@ -61,5 +79,13 @@ public class BaseTest {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5)); // Ждать элементы до 5 сек
 
         System.out.println("Firefox запущен и готов к работе");
+    }
+
+    /**
+     * Запуск без окна браузера. Включается флагом -Dheadless=true — нужен для прогона в CI,
+     * где нет графической оболочки.
+     */
+    protected boolean isHeadless() {
+        return Boolean.parseBoolean(System.getProperty("headless", "false"));
     }
 }

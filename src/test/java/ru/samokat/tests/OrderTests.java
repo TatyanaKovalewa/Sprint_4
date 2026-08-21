@@ -6,6 +6,9 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import ru.samokat.pages.HomePage;
 import ru.samokat.pages.OrderPage;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 import static org.junit.Assert.assertTrue;
 
 @RunWith(Parameterized.class)
@@ -46,6 +49,14 @@ public class OrderTests extends BaseTest {
      * 1. Верхняя кнопка "Заказать" + Чёрный самокат
      * 2. Нижняя кнопка "Заказать" + Серый самокат
      */
+    /**
+     * Дата доставки считается от текущего дня: форма не принимает прошедшую дату,
+     * а зашитая в код дата рано или поздно протухает.
+     */
+    private static String deliveryDate() {
+        return LocalDate.now().plusDays(1).format(DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+    }
+
     @Parameterized.Parameters(name = "Кнопка: {0}, Клиент: {1} {2}")
     public static Object[][] getOrderData() {
         return new Object[][]{
@@ -55,7 +66,7 @@ public class OrderTests extends BaseTest {
                         "ул. Ткацкая, д. 42, кв. 5",        // адрес
                         "Измайлово",                        // станция метро
                         "+79991234567",                     // телефон
-                        "01.05.2026",                       // дата
+                        deliveryDate(),                     // дата — завтрашний день
                         "сутки",                                  // срок аренды (сутки)
                         "black",                            // цвет (чёрный)
                         "Позвоните за 10 минут"             // комментарий
@@ -66,7 +77,7 @@ public class OrderTests extends BaseTest {
                         "ул. Шипиловская, д. 10, кв. 2",    // адрес
                         "Орехово",                          // станция метро
                         "+79111234567",                     // телефон
-                        "30.04.2026",                       // дата
+                        deliveryDate(),                     // дата — завтрашний день
                         "семеро суток",                                  // срок аренды (двое суток)
                         "grey",                             // цвет (серый)
                         "Код подъезда 1234"                 // комментарий

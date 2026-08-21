@@ -7,6 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import java.util.List;
 
 /**
  * Page Object для главной страницы сайта Самокат
@@ -62,6 +63,9 @@ public class HomePage {
     // Все вопросы (стрелочки) в аккордеоне
     private final By faqQuestions = By.className("accordion__button");
 
+    // Кнопка «да все привыкли» в баннере cookie
+    private final By cookieConfirmButton = By.id("rcc-confirm-button");
+
 
     /**
      * Конструктор - получает WebDriver из теста
@@ -81,6 +85,19 @@ public class HomePage {
     public void open(String url) {
         System.out.println("Открываем страницу: " + url);
         driver.get(url);
+        acceptCookies();
+    }
+
+    /**
+     * Закрывает баннер cookie. В свежем браузере он перекрывает кнопки страницы,
+     * и клики по ним не проходят. Если баннера нет — молча идём дальше.
+     */
+    public void acceptCookies() {
+        List<WebElement> confirmButton = driver.findElements(cookieConfirmButton);
+        if (!confirmButton.isEmpty()) {
+            System.out.println("Закрываем баннер cookie");
+            confirmButton.get(0).click();
+        }
     }
 
     /**
@@ -88,16 +105,19 @@ public class HomePage {
      * @param useTopButton true - верхняя кнопка, false - нижняя
      */
     public void clickOrderButton(boolean useTopButton) {
+        WebElement button;
         if (useTopButton) {
             System.out.println("Нажимаем верхнюю кнопку 'Заказать'");
-            driver.findElement(topOrderButton).click();
+            button = driver.findElement(topOrderButton);
         } else {
             System.out.println("Нажимаем нижнюю кнопку 'Заказать'");
-            WebElement bottomButton = driver.findElement(bottomOrderButton);
-            // Прокручиваем страницу вниз, чтобы кнопка стала видимой
-            ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", bottomButton);
-            bottomButton.click();
+            button = driver.findElement(bottomOrderButton);
         }
+        // Прокручиваем кнопку в центр экрана: выравнивание по верху прячет её
+        // под «липкую» шапку сайта, и клик не проходит.
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].scrollIntoView({block: 'center'});", button);
+        button.click();
     }
 
     /**
