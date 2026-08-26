@@ -170,16 +170,6 @@ mvn test -Dtest=OrderFirefoxTests -Dfirefox.binary.path="C:\\Program Files\\Mozi
 
 ## 📝 Примечания
 
-- Для Firefox указан путь к исполняемому файлу:
-```
-C:\Users\tanja\AppData\Local\Mozilla Firefox\firefox.exe
-```
-При необходимости измените в `BaseTest.initFirefoxDriver()`
+- Путь к Firefox не зашит в код: если браузер установлен не в стандартное место, он передаётся параметром `-Dfirefox.binary.path` (см. раздел «Запуск тестов»)
 
 - WebDriverManager автоматически загружает подходящую версию драйвера.
-
----
-
-## 📄 Лицензия
-
-Проект создан в образовательных целях в рамках обучения автоматизации тестирования.
