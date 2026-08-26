@@ -10,8 +10,16 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 import static org.junit.Assert.assertTrue;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.junit4.DisplayName;
 
 @RunWith(Parameterized.class)
+@Epic("Тестирование сервиса Самокат")
+@Feature("Оформление заказа")
+@Story("Позитивный сценарий в Firefox")
 public class OrderFirefoxTests extends BaseTest {
 
     private HomePage homePage;
@@ -97,6 +105,8 @@ public class OrderFirefoxTests extends BaseTest {
     }
 
     @Test
+    @DisplayName("Оформление заказа через верхнюю и нижнюю кнопки «Заказать» (Firefox)")
+    @Description("Тот же сквозной сценарий оформления заказа, что и в Chrome, выполняется в Mozilla Firefox")
     public void positiveOrderFlow() {
         System.out.println("========================================");
         System.out.println("Тест оформления заказа");

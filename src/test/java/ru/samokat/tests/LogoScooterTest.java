@@ -4,7 +4,15 @@ import org.junit.Before;
 import org.junit.Test;
 import ru.samokat.pages.HomePage;
 import static org.junit.Assert.*;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.junit4.DisplayName;
 
+@Epic("Тестирование сервиса Самокат")
+@Feature("Главная страница")
+@Story("Логотипы в шапке")
 public class LogoScooterTest extends BaseTest {
 
     private HomePage homePage;
@@ -20,6 +28,8 @@ public class LogoScooterTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Клик по логотипу «Самокат» возвращает на главную страницу")
+    @Description("Проверка, что с внутренней страницы заказа клик по логотипу «Самокат» возвращает пользователя на главную")
     public void logoScooterClickRedirectsToHomePage() {
         System.out.println("Тест: Клик по логотипу Самокат");
 

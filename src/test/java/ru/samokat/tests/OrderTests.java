@@ -10,8 +10,16 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 import static org.junit.Assert.assertTrue;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.junit4.DisplayName;
 
 @RunWith(Parameterized.class)
+@Epic("Тестирование сервиса Самокат")
+@Feature("Оформление заказа")
+@Story("Позитивный сценарий в Chrome")
 public class OrderTests extends BaseTest {
 
     private HomePage homePage;
@@ -99,6 +107,8 @@ public class OrderTests extends BaseTest {
     }
 
     @Test
+    @DisplayName("Оформление заказа через верхнюю и нижнюю кнопки «Заказать» (Chrome)")
+    @Description("Сквозной сценарий: обе формы заказа заполняются валидными данными, заказ подтверждается, ожидается сообщение «Заказ оформлен». Два набора данных — верхняя и нижняя кнопка «Заказать»")
     public void positiveOrderFlow() {
         System.out.println("========================================");
         System.out.println("Тест оформления заказа");

@@ -7,7 +7,15 @@ import static org.junit.Assert.*;
 import java.time.Duration;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.junit4.DisplayName;
 
+@Epic("Тестирование сервиса Самокат")
+@Feature("Главная страница")
+@Story("Логотипы в шапке")
 public class LogoYandexTest extends BaseTest {
 
     private HomePage homePage;
@@ -23,6 +31,8 @@ public class LogoYandexTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Клик по логотипу «Яндекс» открывает главную страницу Яндекса в новой вкладке")
+    @Description("Проверка, что клик по логотипу «Яндекс» открывает новую вкладку с доменом Яндекса")
     public void logoYandexClickRedirectsToYandex() {
         System.out.println("Тест: Клик по логотипу Яндекс");
 

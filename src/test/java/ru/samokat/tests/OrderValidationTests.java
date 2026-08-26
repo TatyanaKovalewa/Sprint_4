@@ -9,8 +9,16 @@ import ru.samokat.pages.OrderPage;
 import java.util.Arrays;
 import java.util.Collection;
 import static org.junit.Assert.*;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.junit4.DisplayName;
 
 @RunWith(Parameterized.class)
+@Epic("Тестирование сервиса Самокат")
+@Feature("Оформление заказа")
+@Story("Валидация полей формы")
 public class OrderValidationTests extends BaseTest {
 
     private HomePage homePage;
@@ -73,6 +81,8 @@ public class OrderValidationTests extends BaseTest {
     }
 
     @Test
+    @DisplayName("Ошибка валидации при некорректном значении обязательного поля формы заказа")
+    @Description("Проверка сообщений об ошибке для полей имя, фамилия, адрес, метро и телефон при некорректных значениях")
     public void validationErrorAppearsAfterFillAndNext() {
         System.out.println("========================================");
         System.out.println("Тест: Проверка валидации полей заказа");

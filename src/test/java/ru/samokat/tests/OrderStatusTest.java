@@ -4,7 +4,15 @@ import org.junit.Before;
 import org.junit.Test;
 import ru.samokat.pages.HomePage;
 import static org.junit.Assert.*;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.junit4.DisplayName;
 
+@Epic("Тестирование сервиса Самокат")
+@Feature("Статус заказа")
+@Story("Поиск заказа по номеру")
 public class OrderStatusTest extends BaseTest {
 
     private HomePage homePage;
@@ -20,6 +28,8 @@ public class OrderStatusTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Несуществующий номер заказа показывает картинку «Такого заказа нет»")
+    @Description("Проверка, что при вводе несуществующего номера заказа сервис показывает заглушку вместо статуса")
     public void incorrectOrderNumberShowsNotFoundImage() {
         System.out.println("========================================");
         System.out.println("Тест: Проверка статуса заказа с неверным номером");

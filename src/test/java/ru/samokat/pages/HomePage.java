@@ -8,6 +8,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.List;
+import io.qameta.allure.Step;
 
 /**
  * Page Object для главной страницы сайта Самокат
@@ -82,6 +83,7 @@ public class HomePage {
      * Открыть главную страницу
      * @param url адрес страницы
      */
+    @Step("Открыть страницу {url}")
     public void open(String url) {
         System.out.println("Открываем страницу: " + url);
         driver.get(url);
@@ -92,6 +94,7 @@ public class HomePage {
      * Закрывает баннер cookie. В свежем браузере он перекрывает кнопки страницы,
      * и клики по ним не проходят. Если баннера нет — молча идём дальше.
      */
+    @Step("Закрыть баннер cookie")
     public void acceptCookies() {
         List<WebElement> confirmButton = driver.findElements(cookieConfirmButton);
         if (!confirmButton.isEmpty()) {
@@ -104,6 +107,7 @@ public class HomePage {
      * Нажать на кнопку "Заказать"
      * @param useTopButton true - верхняя кнопка, false - нижняя
      */
+    @Step("Нажать кнопку «Заказать» (верхняя: {useTopButton})")
     public void clickOrderButton(boolean useTopButton) {
         WebElement button;
         if (useTopButton) {
@@ -123,6 +127,7 @@ public class HomePage {
     /**
      * Нажать на кнопку "Статус заказа"
      */
+    @Step("Нажать кнопку «Статус заказа»")
     public void clickOrderStatusButton() {
         System.out.println("Нажимаем кнопку 'Статус заказа'");
         WebElement logo = new WebDriverWait(driver, Duration.ofSeconds(5))
@@ -134,6 +139,7 @@ public class HomePage {
      * Заполнить поле ввода номера заказа
      * @param orderNumber номер заказа
      */
+    @Step("Ввести номер заказа: {orderNumber}")
     public void enterOrderNumber(String orderNumber) {
         System.out.println("Вводим номер заказа: " + orderNumber);
         WebElement input = new WebDriverWait(driver, Duration.ofSeconds(5))
@@ -145,6 +151,7 @@ public class HomePage {
     /**
      * Нажать на кнопку "Go!"
      */
+    @Step("Нажать кнопку «Go!»")
     public void clickGoButton() {
         System.out.println("Нажимаем кнопку 'Go!'");
         WebElement logo = new WebDriverWait(driver, Duration.ofSeconds(5))
@@ -156,6 +163,7 @@ public class HomePage {
      * Проверить, отображается ли картинка "Такого заказа нет"
      * @return true если картинка отображается
      */
+    @Step("Проверить, что показана заглушка «Такого заказа нет»")
     public boolean isNotFoundImageDisplayed() {
         try {
             new WebDriverWait(driver, Duration.ofSeconds(5))
@@ -170,6 +178,7 @@ public class HomePage {
      * Нажать на вопрос в блоке FAQ
      * @param questionIndex номер вопроса (начиная с 0)
      */
+    @Step("Раскрыть вопрос №{questionIndex} в блоке «Вопросы о важном»")
     public void clickFaqQuestion(int questionIndex) {
         System.out.println("Нажимаем на вопрос №" + (questionIndex + 1));
 
@@ -203,6 +212,7 @@ public class HomePage {
      * Получить текст ответа на вопрос
      * @return текст ответа
      */
+    @Step("Получить текст ответа на вопрос №{questionIndex}")
     public String getFaqAnswerText(int questionIndex) {
         By answerLocator = getFaqAnswerLocator(questionIndex);
         String answerText = driver.findElement(answerLocator).getText();
@@ -214,6 +224,7 @@ public class HomePage {
      * Проверить, загрузилась ли главная страница
      * @return true если логотип отображается
      */
+    @Step("Проверить, что главная страница загрузилась")
     public boolean isHomePageLoaded() {
         return driver.findElement(logoScooter).isDisplayed();
     }
@@ -221,6 +232,7 @@ public class HomePage {
     /**
      * Нажать на логотип Самокат
      */
+    @Step("Нажать на логотип «Самокат»")
     public void clickLogoScooter() {
         System.out.println("Нажимаем на логотип Самокат");
         WebElement logo = new WebDriverWait(driver, Duration.ofSeconds(5))
@@ -231,6 +243,7 @@ public class HomePage {
     /**
      * Нажать на логотип Яндекс
      */
+    @Step("Нажать на логотип «Яндекс»")
     public void clickLogoYandex() {
         System.out.println("Нажимаем на логотип Яндекс");
         WebElement logo = new WebDriverWait(driver, Duration.ofSeconds(5))
@@ -241,6 +254,7 @@ public class HomePage {
     /**
      * Получить текущий URL страницы
      */
+    @Step("Получить текущий URL")
     public String getCurrentUrl() {
         return driver.getCurrentUrl();
     }

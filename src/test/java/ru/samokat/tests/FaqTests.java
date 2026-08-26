@@ -6,8 +6,16 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import ru.samokat.pages.HomePage;
 import static org.junit.Assert.*;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
+import io.qameta.allure.junit4.DisplayName;
 
 @RunWith(Parameterized.class)
+@Epic("Тестирование сервиса Самокат")
+@Feature("Главная страница")
+@Story("Блок «Вопросы о важном»")
 public class FaqTests extends BaseTest {
 
     private HomePage homePage;
@@ -77,6 +85,8 @@ public class FaqTests extends BaseTest {
      * Будет запущен 8 раз - по разу для каждого набора данных
      */
     @Test
+    @DisplayName("Ответ на вопрос из блока «Вопросы о важном» соответствует ожидаемому")
+    @Description("Проверка всех 8 вопросов аккордеона: после клика по вопросу раскрывается ответ с ожидаемым текстом")
     public void faqQuestionShouldShowCorrectAnswer() {
         System.out.println("========================================");
         System.out.println("Проверяем вопрос №" + (questionIndex + 1));

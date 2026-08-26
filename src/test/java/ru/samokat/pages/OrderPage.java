@@ -7,6 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import io.qameta.allure.Step;
 
 /**
  * Page Object для страницы оформления заказа
@@ -101,6 +102,7 @@ public class OrderPage {
     /**
      * Заполнение первого шага формы - данные клиента
      */
+    @Step("Заполнить форму «Для кого самокат»: {name} {surname}, {address}, метро {metro}, {phone}")
     public void fillCustomerInfo(String name, String surname, String address, String metro, String phone) {
         System.out.println("Заполняем форму 'Для кого самокат'");
 
@@ -132,6 +134,7 @@ public class OrderPage {
     /**
      * Заполнение второго шага формы - данные об аренде
      */
+    @Step("Заполнить форму «Про аренду»: дата {date}, срок {rentalDays}, цвет {color}")
     public void fillRentalInfo(String date, String rentalDays, String color, String comment) {
         System.out.println("Заполняем форму 'Про аренду'");
 
@@ -174,6 +177,7 @@ public class OrderPage {
     /**
      * Подтверждение заказа во всплывающем окне
      */
+    @Step("Подтвердить заказ в окне «Хотите оформить заказ?»")
     public boolean confirmOrder() {
         System.out.println("Подтверждаем заказ во всплывающем окне");
 
@@ -203,6 +207,7 @@ public class OrderPage {
     /**
      * Проверить, отображается ли ошибка валидации поля имени
      */
+    @Step("Проверить сообщение об ошибке в поле «Имя»")
     public boolean isNameErrorDisplayed() {
         try {
             new WebDriverWait(driver, Duration.ofSeconds(3))
@@ -216,6 +221,7 @@ public class OrderPage {
     /**
      * Проверить, отображается ли ошибка валидации поля фамилии
      */
+    @Step("Проверить сообщение об ошибке в поле «Фамилия»")
     public boolean isSurnameErrorDisplayed() {
         try {
             new WebDriverWait(driver, Duration.ofSeconds(3))
@@ -229,6 +235,7 @@ public class OrderPage {
     /**
      * Проверить, отображается ли ошибка валидации поля адреса
      */
+    @Step("Проверить сообщение об ошибке в поле «Адрес»")
     public boolean isAddressErrorDisplayed() {
         try {
             new WebDriverWait(driver, Duration.ofSeconds(3))
@@ -242,6 +249,7 @@ public class OrderPage {
     /**
      * Проверить, отображается ли ошибка валидации поля метро
      */
+    @Step("Проверить сообщение об ошибке в поле «Станция метро»")
     public boolean isMetroErrorDisplayed() {
         try {
             new WebDriverWait(driver, Duration.ofSeconds(3))
@@ -255,6 +263,7 @@ public class OrderPage {
     /**
      * Проверить, отображается ли ошибка валидации поля телефона
      */
+    @Step("Проверить сообщение об ошибке в поле «Телефон»")
     public boolean isPhoneErrorDisplayed() {
         try {
             new WebDriverWait(driver, Duration.ofSeconds(3))
