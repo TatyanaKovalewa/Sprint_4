@@ -1,15 +1,15 @@
 # Samokat Autotests
 
-[![tests](https://github.com/TatyanaKovalewa/samokat-autotests/actions/workflows/tests.yml/badge.svg)](https://github.com/TatyanaKovalewa/samokat-autotests/actions/workflows/tests.yml)
+[![tests](https://github.com/TatyanaKovalewa/samokat-ui-autotests/actions/workflows/tests.yml/badge.svg)](https://github.com/TatyanaKovalewa/samokat-ui-autotests/actions/workflows/tests.yml)
 [![Java](https://img.shields.io/badge/Java-11-orange)](https://openjdk.org/projects/jdk/11/)
 [![Selenium](https://img.shields.io/badge/Selenium-WebDriver-43B02A)](https://www.selenium.dev/)
-[![Allure](https://img.shields.io/badge/Allure-report-FF6A00)](https://tatyanakovalewa.github.io/samokat-autotests/)
+[![Allure](https://img.shields.io/badge/Allure-report-FF6A00)](https://tatyanakovalewa.github.io/samokat-ui-autotests/)
 
 Автотесты для сервиса аренды самокатов [qa-scooter.praktikum-services.ru](https://qa-scooter.praktikum-services.ru/)
 
 **20 тестов.** Прогоняются в CI в headless-Chrome и headless-Firefox при каждом пуше, Allure-отчёт публикуется автоматически:
 
-**👉 [Открыть Allure-отчёт](https://tatyanakovalewa.github.io/samokat-autotests/)**
+**👉 [Открыть Allure-отчёт](https://tatyanakovalewa.github.io/samokat-ui-autotests/)**
 
 ⚠️ **2 теста стабильно падают: оформление заказа не проходит в Chrome, хотя тот же сценарий в Firefox проходит.** Разбор ниже.
 
