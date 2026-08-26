@@ -11,6 +11,8 @@
 
 **👉 [Открыть Allure-отчёт](https://tatyanakovalewa.github.io/samokat-ui-autotests/)**
 
+[![Отчёт Allure](./docs/report.png)](https://tatyanakovalewa.github.io/samokat-ui-autotests/)
+
 ⚠️ **2 теста стабильно падают: оформление заказа не проходит в Chrome, хотя тот же сценарий в Firefox проходит.** Разбор ниже.
 
 ---
