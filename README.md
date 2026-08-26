@@ -161,6 +161,9 @@ mvn test -Dtest=OrderFirefoxTests -Dfirefox.binary.path="C:\\Program Files\\Mozi
 
 Гипотезы, которые проверены и не подтвердились: перекрытие элемента баннером cookie, промах клика мимо кнопки, непринятая React-датапикером дата, устаревшая дата доставки, нехватка времени на ответ сервера (ожидание увеличивалось до 20 секунд).
 
+Оформленный баг-репорт с полным разбором и списком отвергнутых гипотез:
+[BUG4 — заказ не оформляется в Chrome](https://github.com/TatyanaKovalewa/TatyanaKovalewa/blob/main/bug-reports/BUG4-zakaz-ne-oformlyaetsya-v-chrome.md)
+
 **Как это учтено в CI.** Тест зафиксирован в [`.github/known-stand-defects.txt`](.github/known-stand-defects.txt), скрипт [`.github/check-known-failures.py`](.github/check-known-failures.py) сверяет с ним каждый прогон: падение из списка сборку не роняет, падение вне списка — роняет. Зелёный бейдж означает «новых проблем нет», при этом дефект не спрятан и продолжает прогоняться.
 
 ---
